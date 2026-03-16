@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>جمعة أهل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --sand:#C8A96E;--sand2:#E8D5A8;--sand3:#F5ECD7;--sand4:#FBF6EE;
+  --ink:#1A0F05;--ink2:#3D2A12;--ink3:#6B4A22;--ink4:#9B7040;
+  --terr:#C4572A;--terr2:#E8724A;--terr3:#FAECE7;
+  --green:#3B6D11;--green2:#EAF3DE;
+  --sadu1:#2C1A0E;--sadu2:#4A2E14;--sadu3:#6B4A22;
+  --white:#FFFFFF;--off:#FAFAF5;
+  --r-sm:10px;--r-md:14px;--r-lg:18px;--r-xl:24px;
+}
+html,body{height:100%;overflow:hidden;background:#1A0F05}
+body{font-family:'Tajawal',sans-serif;color:var(--ink)}
+#app{height:100%;display:flex;flex-direction:column;max-width:430px;margin:0 auto;background:var(--off);overflow:hidden;position:relative}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--off);transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .3s}
+.screen.hidden{transform:translateX(-100%);opacity:0;pointer-events:none}
+.scroll-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:88px}
+.scroll-body::-webkit-scrollbar{display:none}
+.app-header{background:var(--sadu1);padding:14px 18px 12px;position:relative;overflow:hidden;flex-shrink:0}
+.hgeo{position:absolute;inset:0;opacity:.06;background-image:repeating-linear-gradient(60deg,var(--sand) 0,var(--sand) 1px,transparent 0,transparent 50%),repeating-linear-gradient(120deg,var(--sand) 0,var(--sand) 1px,transparent 0,transparent 50%);background-size:16px 16px}
+.hinner{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.logo-wrap{display:flex;align-items:center;gap:9px}
+.logo-box{width:36px;height:36px;background:var(--sand);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{color:var(--sand);font-size:19px;font-weight:900}
+.logo-sub{color:rgba(200,169,110,.45);font-size:10px;margin-top:-2px}
+.hbtn{background:rgba(200,169,110,.13);border:1px solid rgba(200,169,110,.25);color:var(--sand);border-radius:8px;padding:5px 11px;font-size:12px;font-family:'Tajawal',sans-serif;cursor:pointer}
+.bottom-nav{background:var(--white);border-top:1px solid rgba(44,26,14,.08);display:flex;padding:8px 0 calc(8px + env(safe-area-inset-bottom));flex-shrink:0}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:none;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:10px;color:var(--ink4);padding:4px 0;transition:color .2s}
+.nb.active{color:var(--sadu1);font-weight:700}
+.ni{font-size:21px;line-height:1}
+.nd{width:5px;height:5px;background:var(--sand);border-radius:50%;margin:-2px auto 0;opacity:0}
+.nb.active .nd{opacity:1}
+/* HOME */
+.hero{background:linear-gradient(140deg,var(--sadu2),var(--sadu1));margin:14px;border-radius:var(--r-xl);padding:18px;position:relative;overflow:hidden}
+.hg1{position:absolute;right:-18px;top:-18px;width:90px;height:90px;border-radius:50%;border:22px solid rgba(200,169,110,.1)}
+.hg2{position:absolute;left:-8px;bottom:-26px;width:65px;height:65px;border-radius:50%;border:15px solid rgba(200,169,110,.07)}
+.hrel{position:relative;z-index:1}
+.h-hi{color:rgba(200,169,110,.65);font-size:12px}
+.h-name{color:var(--sand);font-size:18px;font-weight:700;margin-top:2px}
+.h-desc{color:rgba(200,169,110,.5);font-size:11px;margin-top:8px}
+.online-pill{background:rgba(200,169,110,.12);border:1px solid rgba(200,169,110,.25);border-radius:20px;padding:3px 9px;display:flex;align-items:center;gap:4px;float:left}
+.odot{width:6px;height:6px;background:#5CBF5C;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.otext{color:var(--sand2);font-size:10px}
+.shd{display:flex;align-items:center;gap:7px;padding:0 14px;margin-bottom:10px}
+.shd::before{content:'';width:3px;height:14px;background:var(--sand);border-radius:2px}
+.stitle{font-size:14px;font-weight:700;color:var(--sadu1)}
+.ssub{font-size:11px;color:var(--ink4);margin-right:auto}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 14px;margin-bottom:16px}
+.gc{background:var(--white);border-radius:var(--r-lg);padding:13px 11px;border:1.5px solid rgba(44,26,14,.07);cursor:pointer;transition:transform .15s;position:relative;overflow:hidden}
+.gc:active{transform:scale(.97)}
+.gc.feat{grid-column:span 2;background:var(--sadu1);border-color:var(--sand);display:flex;align-items:center;gap:13px}
+.gcglow{position:absolute;top:-28px;right:-28px;width:75px;height:75px;border-radius:50%;background:var(--sand);opacity:.05}
+.gi{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;margin-bottom:7px}
+.gc.feat .gi{margin-bottom:0}
+.gn{font-size:13px;font-weight:700;color:var(--ink)}
+.gc.feat .gn{color:var(--sand)}
+.gd{font-size:11px;color:var(--ink4);margin-top:2px;line-height:1.35}
+.gc.feat .gd{color:rgba(200,169,110,.55)}
+.gb{display:inline-flex;align-items:center;gap:2px;font-size:10px;padding:2px 6px;border-radius:20px;margin-top:5px;font-weight:600}
+.gb-fire{background:#FFF0E0;color:#B84D00}
+.gb-new{background:var(--green2);color:var(--green)}
+.gb-off{background:#E8F4FF;color:#1A5FA0}
+.gplayers{position:absolute;top:8px;left:8px;font-size:10px;color:var(--ink4);background:var(--sand3);padding:1px 5px;border-radius:8px}
+.jcard{margin:0 14px 16px;background:var(--white);border-radius:var(--r-lg);border:1.5px solid var(--sand2);overflow:hidden}
+.jtop{background:var(--sand3);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.jtitle{font-size:14px;font-weight:700;color:var(--sadu1)}
+.jsub{font-size:11px;color:var(--ink4);margin-top:1px}
+.jarr{width:32px;height:32px;background:var(--sadu1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--sand);font-size:15px}
+.jinrow{padding:10px 14px;display:flex;gap:7px}
+.cinput{flex:1;border:1.5px solid var(--sand2);border-radius:9px;padding:9px 12px;font-size:19px;font-family:'Tajawal',sans-serif;font-weight:700;letter-spacing:6px;color:var(--sadu1);background:var(--off);text-align:center;direction:ltr}
+.cinput:focus{outline:none;border-color:var(--sand)}
+.jbtn{background:var(--sadu1);color:var(--sand);border:none;border-radius:9px;padding:9px 14px;font-size:13px;font-family:'Tajawal',sans-serif;font-weight:700;cursor:pointer}
+.rbanner{margin:0 14px 16px;background:linear-gradient(135deg,#1A3A2A,#0F2418);border-radius:var(--r-lg);padding:13px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;border:1px solid rgba(92,191,92,.2)}
+.rbt{font-size:10px;color:rgba(92,191,92,.65);font-weight:700;letter-spacing:.5px}
+.rbn{font-size:14px;font-weight:700;color:#A8D8A8;margin-top:2px}
+.rbs{font-size:11px;color:rgba(168,216,168,.45);margin-top:2px}
+/* CREATE */
+.cbody{padding:14px}
+.gslist{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.gsc{background:var(--white);border-radius:var(--r-lg);padding:12px 14px;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;gap:12px;transition:border-color .2s,background .2s}
+.gsc.sel{border-color:var(--sand);background:var(--sand4)}
+.gsi{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.gsn{font-size:14px;font-weight:700;color:var(--ink)}
+.gsm{font-size:11px;color:var(--ink4);margin-top:2px}
+.gsch{width:22px;height:22px;border-radius:50%;border:2px solid var(--sand2);margin-right:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:background .2s,border-color .2s}
+.gsc.sel .gsch{background:var(--sand);border-color:var(--sand);color:white}
+.cfgsec{background:var(--white);border-radius:var(--r-lg);padding:14px;margin-bottom:12px;border:1px solid rgba(44,26,14,.07)}
+.cfgt{font-size:13px;font-weight:700;color:var(--sadu1);margin-bottom:10px}
+.cfgr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cfgl{font-size:12px;color:var(--ink2)}
+.stepper{display:flex;align-items:center;gap:9px}
+.sbtn{width:27px;height:27px;background:var(--sand3);border:none;border-radius:7px;font-size:15px;cursor:pointer;color:var(--sadu1);font-family:'Tajawal',sans-serif}
+.snum{font-size:14px;font-weight:700;color:var(--sadu1);min-width:20px;text-align:center}
+.togrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.toglast{margin-bottom:0}
+.tog{width:42px;height:23px;background:var(--sand2);border-radius:12px;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.tog.on{background:var(--sand)}
+.tog::after{content:'';width:19px;height:19px;background:white;border-radius:50%;position:absolute;top:2px;right:2px;transition:transform .2s}
+.tog.on::after{transform:translateX(-19px)}
+.cbtn{width:100%;background:var(--sadu1);color:var(--sand);border:none;border-radius:var(--r-lg);padding:15px;font-size:15px;font-weight:700;font-family:'Tajawal',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .15s}
+.cbtn:active{transform:scale(.98)}
+/* LOBBY */
+.lhero{background:var(--sadu1);margin:14px;border-radius:var(--r-xl);padding:18px;text-align:center;position:relative;overflow:hidden}
+.lgeo{position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(45deg,var(--sand) 0,var(--sand) 1px,transparent 0,transparent 50%);background-size:13px 13px}
+.lgn{color:rgba(200,169,110,.55);font-size:11px;position:relative;z-index:1}
+.cdisp{font-size:46px;font-weight:900;color:var(--sand);letter-spacing:10px;direction:ltr;position:relative;z-index:1;margin:5px 0}
+.chint{color:rgba(200,169,110,.45);font-size:11px;position:relative;z-index:1}
+.srow{display:flex;gap:7px;justify-content:center;margin-top:10px;position:relative;z-index:1}
+.sbtn2{background:rgba(200,169,110,.13);border:1px solid rgba(200,169,110,.25);color:var(--sand);border-radius:7px;padding:5px 12px;font-size:11px;font-family:'Tajawal',sans-serif;cursor:pointer}
+.plist{padding:0 14px;margin-bottom:14px}
+.pcard{background:var(--white);border-radius:var(--r-md);padding:11px 13px;display:flex;align-items:center;gap:11px;border:1px solid rgba(44,26,14,.07);margin-bottom:7px}
+.pav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.pnm{font-size:13px;font-weight:700;color:var(--ink)}
+.pan{font-size:10px;color:var(--ink4);margin-top:1px}
+.phost{background:var(--sand3);color:var(--sadu2);font-size:10px;font-weight:700;padding:2px 7px;border-radius:9px;margin-right:auto}
+.pready{margin-right:auto;font-size:17px}
+.addpbtn{border:2px dashed var(--sand2);border-radius:var(--r-md);padding:11px;text-align:center;font-size:12px;color:var(--ink4);cursor:pointer;margin-bottom:14px;background:none;width:100%;font-family:'Tajawal',sans-serif}
+.lfoot{padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.stbtn{width:100%;background:var(--terr);color:white;border:none;border-radius:var(--r-lg);padding:15px;font-size:16px;font-weight:700;font-family:'Tajawal',sans-serif;cursor:pointer;transition:transform .15s,background .2s}
+.stbtn:active{transform:scale(.98)}
+.sthint{text-align:center;font-size:11px;color:var(--ink4);margin-top:7px}
+/* MAJORITY */
+.gmhdr{background:var(--sadu1);padding:13px 15px;flex-shrink:0}
+.gmeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.rbadge{background:rgba(200,169,110,.13);border:1px solid rgba(200,169,110,.22);border-radius:20px;padding:3px 9px;font-size:10px;color:var(--sand2)}
+.twrap{display:flex;align-items:center;gap:5px}
+.tnum{font-size:15px;font-weight:700;color:var(--sand)}
+.gqtxt{font-size:16px;font-weight:700;color:var(--sand3);line-height:1.5}
+.tbarbg{background:rgba(255,255,255,.09);border-radius:4px;height:3px;margin-top:9px}
+.tbarfill{height:3px;background:var(--sand);border-radius:4px;transition:width 1s linear}
+.abody{padding:13px 14px;flex:1}
+.abtn{width:100%;background:var(--white);border:2px solid rgba(44,26,14,.08);border-radius:var(--r-md);padding:13px 15px;font-size:13px;font-weight:500;color:var(--ink);font-family:'Tajawal',sans-serif;cursor:pointer;text-align:right;display:flex;align-items:center;gap:9px;margin-bottom:9px;position:relative;overflow:hidden;transition:border-color .2s,transform .15s}
+.abtn:active{transform:scale(.98)}
+.abtn.sel{border-color:var(--sand);background:var(--sand4)}
+.abtn.win{border-color:var(--green);background:var(--green2)}
+.abtn.wrng{border-color:rgba(44,26,14,.06);background:rgba(44,26,14,.02);color:var(--ink4)}
+.apct{position:absolute;left:0;top:0;bottom:0;background:rgba(200,169,110,.11);transition:width .6s cubic-bezier(.4,0,.2,1);z-index:0}
+.abtn.win .apct{background:rgba(59,109,17,.1)}
+.atxt{position:relative;z-index:1;flex:1}
+.aico{font-size:19px;position:relative;z-index:1}
+.acnt{margin-right:auto;font-size:11px;font-weight:700;color:var(--ink4);position:relative;z-index:1}
+.resbanner{margin:0 14px 10px;background:var(--sadu1);border-radius:var(--r-md);padding:13px;border:1px solid rgba(200,169,110,.18)}
+.resmsg{font-size:13px;color:var(--sand);font-weight:700}
+.respts{font-size:12px;color:var(--sand2)}
+.nxtbtn{margin:0 14px 14px;background:var(--sadu1);color:var(--sand);border:none;border-radius:var(--r-md);padding:13px;font-size:14px;font-weight:700;font-family:'Tajawal',sans-serif;cursor:pointer;width:calc(100% - 28px);transition:transform .15s}
+.nxtbtn:active{transform:scale(.98)}
+.scstrip{background:var(--white);border-top:1px solid rgba(44,26,14,.08);padding:11px 15px;display:flex;align-items:center;justify-content:space-around;flex-shrink:0}
+.sci{text-align:center}
+.scn{font-size:19px;font-weight:900;color:var(--sadu1)}
+.scnm{font-size:10px;color:var(--ink4);margin-top:1px}
+.sci.lead .scn{color:var(--terr)}
+/* GEN CHALLENGE */
+.genhdr{background:linear-gradient(140deg,var(--sadu2),#1A0A36);padding:14px;flex-shrink:0;position:relative;overflow:hidden}
+.gengeo{position:absolute;inset:0;opacity:.05;background-image:repeating-conic-gradient(var(--sand) 0deg 10deg,transparent 10deg 20deg);background-size:28px 28px}
+.gensplit{display:flex;gap:7px;position:relative;z-index:1}
+.genside{flex:1;background:rgba(255,255,255,.05);border-radius:9px;padding:9px;text-align:center;border:1px solid rgba(255,255,255,.07)}
+.genlbl{font-size:9px;font-weight:700;letter-spacing:.5px;margin-bottom:3px}
+.genlbl.old{color:#FFB347}
+.genlbl.new{color:#7EB8FF}
+.genword{font-size:12px;font-weight:700}
+.genside.old .genword{color:#FFD080}
+.genside.new .genword{color:#A0D0FF}
+.genvs{display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.25);font-size:16px;font-weight:900}
+.genqcard{margin:12px 14px;background:var(--white);border-radius:var(--r-lg);padding:16px;border:2px solid var(--sand2);text-align:center}
+.genqtag{font-size:10px;color:var(--ink4);margin-bottom:6px}
+.genqtxt{font-size:17px;font-weight:900;color:var(--sadu1);line-height:1.4}
+.genqsub{font-size:11px;color:var(--ink4);margin-top:5px}
+.genteams{display:flex;gap:9px;padding:0 14px;margin-bottom:10px}
+.gent{flex:1;background:var(--white);border-radius:var(--r-md);padding:11px;text-align:center;border:2px solid transparent}
+.gent.win{border-color:var(--sand)}
+.gentnm{font-size:11px;font-weight:700;color:var(--ink3);margin-bottom:3px}
+.gents{font-size:26px;font-weight:900;color:var(--sadu1)}
+.gent.win .gents{color:var(--terr)}
+.genansbtn{width:100%;background:var(--white);border:2px solid rgba(44,26,14,.08);border-radius:var(--r-md);padding:12px 15px;font-size:13px;font-weight:500;color:var(--ink);font-family:'Tajawal',sans-serif;cursor:pointer;text-align:right;margin-bottom:7px;transition:border-color .2s,background .2s}
+.genansbtn:active{transform:scale(.99)}
+.genansbtn.ok{border-color:var(--green);background:var(--green2);color:var(--green)}
+.genansbtn.no{border-color:rgba(196,87,42,.25);background:var(--terr3);color:var(--terr)}
+/* SPY */
+.spyhdr{background:linear-gradient(140deg,#0D1F2D,#1A3A4A);padding:18px 15px;flex-shrink:0;text-align:center;position:relative;overflow:hidden}
+.spyeye{font-size:34px;margin-bottom:7px}
+.spyt{font-size:20px;font-weight:900;color:#A0D8EF}
+.spys{font-size:11px;color:rgba(160,216,239,.45);margin-top:3px}
+.spytime{font-size:30px;font-weight:900;color:#A0D8EF;margin-top:7px;direction:ltr}
+.rolecard{margin:14px;background:var(--white);border-radius:var(--r-xl);padding:20px;text-align:center;border:2px solid var(--sand2)}
+.roliconbig{font-size:52px;margin-bottom:10px}
+.rollbl{font-size:12px;color:var(--ink4);margin-bottom:3px}
+.rolnm{font-size:22px;font-weight:900;color:var(--sadu1)}
+.rolhint{font-size:11px;color:var(--ink4);margin-top:7px;line-height:1.5}
+.locbadge{display:inline-flex;align-items:center;gap:5px;background:var(--sand3);border-radius:20px;padding:5px 13px;font-size:12px;font-weight:700;color:var(--sadu2);margin-top:10px}
+.slgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.sloc{background:var(--white);border-radius:9px;padding:9px 7px;text-align:center;border:1px solid rgba(44,26,14,.07);font-size:11px;color:var(--ink);cursor:pointer;transition:background .2s}
+.sloc.mk{background:var(--sand3);border-color:var(--sand);font-weight:700}
+.sloci{font-size:18px;display:block;margin-bottom:3px}
+.votesec{padding:0 14px 14px}
+.votet{font-size:14px;font-weight:700;color:var(--sadu1);margin-bottom:9px}
+.votep{background:var(--white);border-radius:var(--r-md);padding:11px;display:flex;align-items:center;gap:9px;border:1.5px solid transparent;cursor:pointer;margin-bottom:7px;transition:border-color .2s}
+.votep.vd{border-color:var(--terr);background:var(--terr3)}
+.vpav{width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px}
+.vpnm{font-size:13px;font-weight:500;color:var(--ink)}
+/* PROFILE */
+.profhero{background:var(--sadu1);padding:22px 14px;text-align:center;position:relative;overflow:hidden}
+.profgeo{position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(30deg,var(--sand) 0,var(--sand) 1px,transparent 0,transparent 50%),repeating-linear-gradient(150deg,var(--sand) 0,var(--sand) 1px,transparent 0,transparent 50%);background-size:16px 16px}
+.profav{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 9px;border:3px solid var(--sand);position:relative;z-index:1}
+.profun{font-size:19px;font-weight:700;color:var(--sand);position:relative;z-index:1}
+.profsu{font-size:11px;color:rgba(200,169,110,.45);position:relative;z-index:1;margin-top:2px}
+.statrow{display:flex;justify-content:center;gap:18px;margin-top:12px;position:relative;z-index:1}
+.statbox{text-align:center}
+.statn{font-size:19px;font-weight:900;color:var(--sand)}
+.statl{font-size:10px;color:rgba(200,169,110,.45)}
+.setlist{padding:14px}
+.setgrp{background:var(--white);border-radius:var(--r-lg);border:1px solid rgba(44,26,14,.07);overflow:hidden;margin-bottom:12px}
+.setgrpt{font-size:10px;font-weight:700;color:var(--ink4);letter-spacing:.5px;padding:9px 13px 5px;border-bottom:1px solid rgba(44,26,14,.05)}
+.setrow{display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid rgba(44,26,14,.05)}
+.setrow:last-child{border-bottom:none}
+.setico{font-size:19px;width:23px;text-align:center}
+.setinf{flex:1}
+.setlbl{font-size:12px;font-weight:500;color:var(--ink)}
+.setsub{font-size:10px;color:var(--ink4);margin-top:1px}
+.setact{color:var(--ink4);font-size:17px}
+.apgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:14px;padding-bottom:4px}
+.apitem{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;cursor:pointer;border:2.5px solid transparent;transition:border-color .2s;background:var(--sand3)}
+.apitem.sel{border-color:var(--sand)}
+/* WIN */
+.confetti{position:absolute;width:7px;height:7px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.winicon{font-size:60px;margin-bottom:14px;animation:bnc .6s ease infinite alternate}
+@keyframes bnc{to{transform:translateY(-7px)}}
+.wintitle{font-size:30px;font-weight:900;color:var(--sand);margin-bottom:5px}
+.winsub{font-size:13px;color:rgba(200,169,110,.55);margin-bottom:24px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:7px;margin-bottom:24px;width:100%}
+.podcol{text-align:center}
+.podav{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;margin:0 auto 5px}
+.podnm{font-size:10px;color:rgba(200,169,110,.65)}
+.podsc{font-size:13px;font-weight:700;color:var(--sand);margin-bottom:5px}
+.podbar{background:rgba(200,169,110,.18);border-radius:5px 5px 0 0;width:58px;margin:0 auto}
+.podrk{font-size:10px;color:rgba(200,169,110,.45);margin-top:3px}
+.wbtn1{background:var(--sand);color:var(--sadu1);border:none;border-radius:var(--r-lg);padding:14px 36px;font-size:15px;font-weight:700;font-family:'Tajawal',sans-serif;cursor:pointer;width:100%;margin-bottom:8px}
+.wbtn2{background:rgba(200,169,110,.1);color:var(--sand2);border:1px solid rgba(200,169,110,.18);border-radius:var(--r-md);padding:11px 28px;font-size:13px;font-family:'Tajawal',sans-serif;cursor:pointer;width:100%}
+/* TOAST */
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--sadu1);color:var(--sand);padding:9px 18px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid rgba(200,169,110,.28);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.divider{height:1px;background:rgba(44,26,14,.07);margin:6px 14px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- HOME -->
+<div class="screen" id="s-home">
+  <div class="app-header">
+    <div class="hgeo"></div>
+    <div class="hinner">
+      <div class="logo-wrap">
+        <div class="logo-box">🫖</div>
+        <div><div class="logo-text">جمعة أهل</div><div class="logo-sub">ألعاب العيلة</div></div>
+      </div>
+      <button class="hbtn" onclick="nav('s-profile')">خالد 👤</button>
+    </div>
+  </div>
+  <div class="scroll-body">
+    <div class="hero">
+      <div class="hg1"></div><div class="hg2"></div>
+      <div class="hrel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><div class="h-hi">مرحبا يا</div><div class="h-name">خالد العمري 👋</div></div>
+          <div class="online-pill"><div class="odot"></div><span class="otext">٤ أونلاين</span></div>
+        </div>
+        <div class="h-desc">اختار لعبة وابدأ الجلسة — ما تحتاج حساب أو اشتراك</div>
+      </div>
+    </div>
+    <div class="shd" style="margin-bottom:10px"><div class="stitle">ألعاب الليلة</div><div class="ssub">اختار وابدأ فوراً</div></div>
+    <div class="ggrid">
+      <div class="gc feat" onclick="nav('s-create')">
+        <div class="gcglow"></div>
+        <div class="gi" style="background:rgba(200,169,110,.14)">🗳️</div>
+        <div><div class="gn">حكم الأغلبية</div><div class="gd">اكتشف وش يفكر فيه كل فرد من العيلة</div><span class="gb gb-fire">🔥 الأكثر لعباً</span></div>
+      </div>
+      <div class="gc" onclick="launchGen()">
+        <div class="gplayers">٣-١٠</div>
+        <div class="gi" style="background:#E8F0FF">🧠</div>
+        <div class="gn">تحدي الأجيال</div><div class="gd">الطيبين vs الجيل الجديد</div>
+        <span class="gb gb-new">✨ جديد</span>
+      </div>
+      <div class="gc" onclick="launchSpy()">
+        <div class="gplayers">٤-٨</div>
+        <div class="gi" style="background:#E8F4FF">🕵️</div>
+        <div class="gn">الجاسوس</div><div class="gd">في أماكن سعودية شعبية</div>
+        <span class="gb gb-off">📵 أوفلاين</span>
+      </div>
+      <div class="gc" onclick="toast('قريباً! 🎭')">
+        <div class="gplayers">٢-٨</div>
+        <div class="gi" style="background:#F5E8FF">🎭</div>
+        <div class="gn">صح وغلط</div><div class="gd">تمثيل بمصطلحات سعودية</div>
+      </div>
+      <div class="gc" onclick="toast('قريباً! 🎨')">
+        <div class="gplayers">٣-٨</div>
+        <div class="gi" style="background:#FFF0E0">🎨</div>
+        <div class="gn">شليط الرسام</div><div class="gd">رسم وتخمين جماعي</div>
+      </div>
+      <div class="gc" onclick="toast('قريباً! 🛒')">
+        <div class="gplayers">٢-٦</div>
+        <div class="gi" style="background:#E0F5E0">🛒</div>
+        <div class="gn">مقاضي البقالة</div><div class="gd">لعبة ذاكرة تراكمية</div>
+      </div>
+    </div>
+    <div class="jcard">
+      <div class="jtop" onclick="toggleJoin()">
+        <div><div class="jtitle">عندك كود غرفة؟</div><div class="jsub">ادخل الكود وانضم لأهلك</div></div>
+        <div class="jarr">←</div>
+      </div>
+      <div class="jinrow" id="jinrow" style="display:none">
+        <input class="cinput" type="tel" maxlength="4" placeholder="0000" id="cinput">
+        <button class="jbtn" onclick="joinRoom()">دخول</button>
+      </div>
+    </div>
+    <div class="rbanner" onclick="toast('حزمة رمضان قريباً! 🌙')">
+      <div><div class="rbt">PRO · حزمة موسمية</div><div class="rbn">حزمة رمضان 🌙</div><div class="rbs">٢٠+ لعبة حصرية لليالي رمضان</div></div>
+      <span style="font-size:30px">🌙</span>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <button class="nb active" onclick="nav('s-home')"><div class="ni">🏠</div>الرئيسية<div class="nd"></div></button>
+    <button class="nb" onclick="nav('s-create')"><div class="ni">➕</div>جلسة جديدة<div class="nd"></div></button>
+    <button class="nb" onclick="nav('s-profile')"><div class="ni">👤</div>حسابي<div class="nd"></div></button>
+  </div>
+</div>
+
+<!-- CREATE -->
+<div class="screen hidden" id="s-create">
+  <div class="app-header">
+    <div class="hgeo"></div>
+    <div class="hinner">
+      <button class="hbtn" onclick="back()">→ رجوع</button>
+      <div class="logo-text" style="font-size:16px">جلسة جديدة</div>
+      <div style="width:58px"></div>
+    </div>
+  </div>
+  <div class="scroll-body">
+    <div class="cbody">
+      <div class="shd" style="margin-bottom:10px"><div class="stitle">اختار اللعبة</div></div>
+      <div class="gslist">
+        <div class="gsc sel" onclick="selGame(this)" data-g="maj">
+          <div class="gsi" style="background:var(--sand3)">🗳️</div>
+          <div><div class="gsn">حكم الأغلبية</div><div class="gsm">٣–١٢ لاعب · ١٥–٣٠ دقيقة</div></div>
+          <div class="gsch">✓</div>
+        </div>
+        <div class="gsc" onclick="selGame(this)" data-g="gen">
+          <div class="gsi" style="background:#E8F0FF">🧠</div>
+          <div><div class="gsn">تحدي الأجيال</div><div class="gsm">٣–١٠ لاعب · ٢٠ دقيقة</div></div>
+          <div class="gsch"></div>
+        </div>
+        <div class="gsc" onclick="selGame(this)" data-g="spy">
+          <div class="gsi" style="background:#E8F4FF">🕵️</div>
+          <div><div class="gsn">الجاسوس</div><div class="gsm">٤–٨ لاعبين · ١٥ دقيقة</div></div>
+          <div class="gsch"></div>
+        </div>
+      </div>
+      <div class="shd" style="margin-bottom:10px"><div class="stitle">إعدادات الجلسة</div></div>
+      <div class="cfgsec">
+        <div class="cfgt">الجولات والوقت</div>
+        <div class="cfgr">
+          <span class="cfgl">عدد الجولات</span>
+          <div class="stepper"><button class="sbtn" onclick="adj('rn',-1)">-</button><span class="snum" id="rn">٧</span><button class="sbtn" onclick="adj('rn',1)">+</button></div>
+        </div>
+        <div class="cfgr" style="margin-bottom:0">
+          <span class="cfgl">وقت كل جولة (ثانية)</span>
+          <div class="stepper"><button class="sbtn" onclick="adj('tm',-5)">-</button><span class="snum" id="tm">٣٠</span><button class="sbtn" onclick="adj('tm',5)">+</button></div>
+        </div>
+      </div>
+      <div class="cfgsec">
+        <div class="cfgt">خيارات</div>
+        <div class="togrow">
+          <div><div style="font-size:12px;font-weight:500;color:var(--ink)">وضع الكشتة 📵</div><div style="font-size:10px;color:var(--ink4);margin-top:1px">يشتغل بدون إنترنت</div></div>
+          <div class="tog on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="togrow toglast">
+          <div><div style="font-size:12px;font-weight:500;color:var(--ink)">تعليقات صوتية 🔊</div><div style="font-size:10px;color:var(--ink4);margin-top:1px">كفو! يا ساتر! ماشاء الله!</div></div>
+          <div class="tog on" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+      <button class="cbtn" onclick="nav('s-lobby')">🎮 افتح غرفة الجلسة</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOBBY -->
+<div class="screen hidden" id="s-lobby">
+  <div class="app-header">
+    <div class="hgeo"></div>
+    <div class="hinner">
+      <button class="hbtn" onclick="nav('s-home')">→ رجوع</button>
+      <div class="logo-text" style="font-size:16px">غرفة الانتظار</div>
+      <div style="width:58px"></div>
+    </div>
+  </div>
+  <div class="scroll-body" style="padding-bottom:0">
+    <div class="lhero">
+      <div class="lgeo"></div>
+      <div class="lgn">حكم الأغلبية · ٧ جولات</div>
+      <div class="cdisp">٧٢٩٤</div>
+      <div class="chint">شارك الكود مع أهلك ليدخلون الغرفة</div>
+      <div class="srow">
+        <button class="sbtn2" onclick="toast('تم النسخ! 📋')">📋 نسخ</button>
+        <button class="sbtn2" onclick="toast('تم الإرسال! 📤')">📤 شارك</button>
+        <button class="sbtn2" onclick="toast('تم الإرسال لواتساب! 💬')">💬 واتساب</button>
+      </div>
+    </div>
+    <div class="plist" id="plist">
+      <div class="shd" style="margin-bottom:10px"><div class="stitle">اللاعبون</div><div class="ssub" id="pcnt">٣ / ١٢</div></div>
+      <div class="pcard"><div class="pav" style="background:#FFF0D6">🧔</div><div><div class="pnm">خالد</div><div class="pan">شماغ أحمر</div></div><span class="phost">المضيف</span></div>
+      <div class="pcard"><div class="pav" style="background:#E8F0FF">👩</div><div><div class="pnm">نورة</div><div class="pan">عباءة ذهبية</div></div><span class="pready">✅</span></div>
+      <div class="pcard"><div class="pav" style="background:#F0EFF5">👴</div><div><div class="pnm">أبو خالد</div><div class="pan">بشت كلاسيك</div></div><span class="pready">✅</span></div>
+      <button class="addpbtn" id="addpbtn" onclick="addPlayer()">+ في انتظار اللاعبين... (٣/١٢)</button>
+    </div>
+  </div>
+  <div class="lfoot">
+    <button class="stbtn" onclick="nav('s-majority')">🎮 ابدأ اللعب</button>
+    <div class="sthint">سيبدأ اللعب لجميع اللاعبين في نفس الوقت</div>
+  </div>
+</div>
+
+<!-- MAJORITY RULES -->
+<div class="screen hidden" id="s-majority">
+  <div class="gmhdr">
+    <div class="gmeta">
+      <span class="rbadge" id="mround">الجولة ١ من ٧</span>
+      <div class="twrap"><span class="tnum" id="mtimer">٣٠</span><span style="font-size:12px;color:rgba(200,169,110,.45)">ث</span></div>
+    </div>
+    <div class="gqtxt" id="mqtxt">وش أحسن وقت للكشتة مع العيلة؟</div>
+    <div class="tbarbg"><div class="tbarfill" id="mbar" style="width:100%"></div></div>
+  </div>
+  <div class="scroll-body" style="padding-bottom:0">
+    <div class="abody">
+      <div id="mbtns"></div>
+      <div id="mres" style="display:none">
+        <div class="resbanner"><div style="display:flex;align-items:center;justify-content:space-between"><div class="resmsg" id="resmsg">🎉 كفو! صحت إجابتك</div><div class="respts" id="respts">+٣ نقاط</div></div></div>
+        <button class="nxtbtn" onclick="nextMQ()">التالي ←</button>
+      </div>
+    </div>
+  </div>
+  <div class="scstrip">
+    <div class="sci lead"><div class="scn" id="sc1">١٥</div><div class="scnm">نورة</div></div>
+    <div class="sci"><div class="scn" id="sc2">١٢</div><div class="scnm">خالد</div></div>
+    <div class="sci"><div class="scn" id="sc3">٩</div><div class="scnm">أبو خالد</div></div>
+  </div>
+</div>
+
+<!-- GEN CHALLENGE -->
+<div class="screen hidden" id="s-gen">
+  <div class="genhdr">
+    <div class="gengeo"></div>
+    <div class="gensplit">
+      <div class="genside old"><div class="genlbl old">الطيبين</div><div class="genword" id="genoldw">طاسة الخشب</div></div>
+      <div class="genvs">VS</div>
+      <div class="genside new"><div class="genlbl new">الجيل الجديد</div><div class="genword" id="genneww">Airfryer</div></div>
+    </div>
+  </div>
+  <div class="scroll-body" style="padding-bottom:0">
+    <div class="genqcard">
+      <div class="genqtag" id="genqtag">سؤال الجولة ١</div>
+      <div class="genqtxt" id="genqtxt">أيهما تستخدم في المطبخ؟</div>
+      <div class="genqsub">صوّت مع أي جيل تنتمي!</div>
+    </div>
+    <div class="genteams">
+      <div class="gent win" id="gto"><div class="gentnm">👴 الطيبين</div><div class="gents" id="gso">٠</div></div>
+      <div class="gent" id="gtn"><div class="gentnm">🆕 الجديد</div><div class="gents" id="gsn">٠</div></div>
+    </div>
+    <div style="padding:0 14px" id="genansdiv">
+      <button class="genansbtn" onclick="gvote(this,'old')">👴 مع الطيبين</button>
+      <button class="genansbtn" onclick="gvote(this,'new')">🆕 مع الجديد</button>
+      <button class="genansbtn" onclick="gvote(this,'both')">🤷 عندي الاثنين</button>
+    </div>
+    <div style="padding:0 14px">
+      <button class="nxtbtn" onclick="nextGen()" id="gennxt" style="display:none;margin:8px 0 0">التالي ←</button>
+      <button class="nxtbtn" onclick="nav('s-home')" style="margin:8px 0 14px;background:var(--sand3);color:var(--sadu1)">🏠 العودة للرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<!-- SPY -->
+<div class="screen hidden" id="s-spy">
+  <div class="spyhdr">
+    <div class="spyeye">🕵️</div>
+    <div class="spyt">الجاسوس</div>
+    <div class="spys">اكتشف الجاسوس قبل ما ينكشف المكان</div>
+    <div class="spytime" id="spytime">08:00</div>
+  </div>
+  <div class="scroll-body" style="padding-bottom:0">
+    <div class="rolecard">
+      <div class="roliconbig">🧔</div>
+      <div class="rollbl">دورك في هذه الجلسة</div>
+      <div class="rolnm" id="spyrolenm">عميل سري</div>
+      <div class="rolhint" id="spyroleh">أنت تعرف المكان! دورك تكشف الجاسوس بدون ما تفضح المكان</div>
+      <div class="locbadge" id="spyloc">📍 سوق الزل</div>
+    </div>
+    <div style="padding:0 14px">
+      <div class="shd" style="margin-bottom:9px"><div class="stitle">الأماكن المحتملة</div></div>
+      <div class="slgrid" id="slgrid"></div>
+    </div>
+    <div class="votesec">
+      <div class="votet">🗳️ أتهم شخصاً؟</div>
+      <div id="votediv"></div>
+    </div>
+    <div style="padding:0 14px 14px">
+      <button class="nxtbtn" onclick="nav('s-home')">🏠 إنهاء اللعبة</button>
+    </div>
+  </div>
+</div>
+
+<!-- WIN -->
+<div class="screen hidden" id="s-win" style="background:var(--sadu1)">
+  <div id="cfcontainer" style="position:fixed;inset:0;overflow:hidden;pointer-events:none"></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;position:relative;z-index:1">
+    <div class="winicon">🏆</div>
+    <div class="wintitle">يا كفو نورة!</div>
+    <div class="winsub">فازت بالجلسة بفارق ٣ نقاط 🎊</div>
+    <div class="podium">
+      <div class="podcol">
+        <div class="podav" style="background:rgba(200,169,110,.12)">👴</div>
+        <div class="podnm">أبو خالد</div>
+        <div class="podsc">٢١</div>
+        <div class="podbar" style="height:46px"></div>
+        <div class="podrk">٣</div>
+      </div>
+      <div class="podcol">
+        <div class="podav" style="background:rgba(200,169,110,.22);border:2px solid var(--sand)">👩</div>
+        <div class="podnm" style="color:var(--sand)">نورة</div>
+        <div class="podsc" style="color:var(--sand);font-size:17px">٣٥</div>
+        <div class="podbar" style="height:85px;background:rgba(200,169,110,.32)"></div>
+        <div class="podrk" style="color:var(--sand)">🥇</div>
+      </div>
+      <div class="podcol">
+        <div class="podav" style="background:rgba(200,169,110,.12)">🧔</div>
+        <div class="podnm">خالد</div>
+        <div class="podsc">٢٨</div>
+        <div class="podbar" style="height:66px"></div>
+        <div class="podrk">٢</div>
+      </div>
+    </div>
+    <button class="wbtn1" onclick="nav('s-lobby')">العب مرة ثانية 🎮</button>
+    <button class="wbtn2" onclick="nav('s-home')">🏠 الرئيسية</button>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="screen hidden" id="s-profile">
+  <div class="profhero">
+    <div class="profgeo"></div>
+    <div class="profav" style="background:var(--sadu2)" id="bigav">🧔</div>
+    <div class="profun">خالد العمري</div>
+    <div class="profsu">عضو منذ ٢٠٢٤</div>
+    <div class="statrow">
+      <div class="statbox"><div class="statn">٤٧</div><div class="statl">جلسة</div></div>
+      <div class="statbox"><div class="statn">١٢</div><div class="statl">انتصار</div></div>
+      <div class="statbox"><div class="statn">٢٣٤</div><div class="statl">نقطة</div></div>
+    </div>
+  </div>
+  <div class="scroll-body">
+    <div class="setlist">
+      <div class="shd" style="margin-bottom:8px"><div class="stitle">اختار أفاتارك</div></div>
+      <div class="apgrid" id="apgrid"></div>
+      <div class="divider" style="margin:10px 0"></div>
+      <div class="setgrp">
+        <div class="setgrpt">الحساب</div>
+        <div class="setrow"><div class="setico">📛</div><div class="setinf"><div class="setlbl">الاسم</div><div class="setsub">خالد العمري</div></div><div class="setact">›</div></div>
+        <div class="setrow"><div class="setico">👥</div><div class="setinf"><div class="setlbl">قائمة الأصدقاء</div><div class="setsub">٤ أصدقاء</div></div><div class="setact">›</div></div>
+        <div class="setrow"><div class="setico">🏆</div><div class="setinf"><div class="setlbl">الإنجازات</div><div class="setsub">٣ شارات مكتسبة</div></div><div class="setact">›</div></div>
+      </div>
+      <div class="setgrp">
+        <div class="setgrpt">الإعدادات</div>
+        <div class="setrow"><div class="setico">🔊</div><div class="setinf"><div class="setlbl">الأصوات والتعليقات</div><div class="setsub">تشغيل</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="setrow"><div class="setico">📵</div><div class="setinf"><div class="setlbl">وضع الكشتة</div><div class="setsub">يعمل بدون إنترنت</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="setrow"><div class="setico">🌙</div><div class="setinf"><div class="setlbl">الوضع الليلي</div><div class="setsub">إيقاف</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+      <div class="setgrp">
+        <div class="setgrpt">الباقات المدفوعة</div>
+        <div class="setrow" onclick="toast('حزمة رمضان قريباً! 🌙')"><div class="setico">🌙</div><div class="setinf"><div class="setlbl">حزمة رمضان</div><div class="setsub">٢٠ لعبة · ١٤.٩٩ ريال</div></div><span class="gb gb-new">قريباً</span></div>
+        <div class="setrow" onclick="toast('حزمة التسعينات قريباً! 📼')"><div class="setico">📼</div><div class="setinf"><div class="setlbl">حزمة التسعينات</div><div class="setsub">ذكريات الطفولة الذهبية</div></div><span class="gb gb-fire">جديد</span></div>
+      </div>
+      <button onclick="nav('s-home')" style="width:100%;background:var(--sadu1);color:var(--sand);border:none;border-radius:var(--r-lg);padding:13px;font-size:14px;font-weight:700;font-family:'Tajawal',sans-serif;cursor:pointer;margin-bottom:14px">🏠 رجوع للرئيسية</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toastEl"></div>
+
+<script>
+// ===== NAV =====
+var navStack = [];
+function nav(id) {
+  var cur = document.querySelector('.screen:not(.hidden)');
+  if (cur && cur.id !== id) { navStack.push(cur.id); cur.classList.add('hidden'); }
+  var t = document.getElementById(id);
+  if (!t) return;
+  t.classList.remove('hidden');
+  if (id==='s-majority') initMaj();
+  if (id==='s-spy') initSpy();
+  if (id==='s-win') initWin();
+  if (id==='s-profile') initProf();
+}
+function back() { var p = navStack.pop(); if (p) nav(p); else nav('s-home'); }
+
+// ===== TOAST =====
+var toastT;
+function toast(msg) {
+  var el = document.getElementById('toastEl');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+}
+
+// ===== UTILS =====
+var AN = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(n) { return String(n).split('').map(function(d){ return AN[d]||d; }).join(''); }
+
+// ===== HOME =====
+function toggleJoin() {
+  var r = document.getElementById('jinrow');
+  r.style.display = r.style.display==='none' ? 'flex' : 'none';
+}
+function joinRoom() {
+  var v = document.getElementById('cinput').value;
+  if (v.length===4) { nav('s-lobby'); toast('انضممت للغرفة! 🎉'); }
+  else toast('أدخل كود من ٤ أرقام');
+}
+
+// ===== CREATE =====
+var rnV=7, tmV=30;
+function selGame(el) {
+  document.querySelectorAll('.gsc').forEach(function(c){ c.classList.remove('sel'); c.querySelector('.gsch').textContent=''; });
+  el.classList.add('sel');
+  el.querySelector('.gsch').textContent='✓';
+}
+function adj(id, d) {
+  if (id==='rn') { rnV=Math.max(3,Math.min(15,rnV+d)); document.getElementById('rn').textContent=ar(rnV); }
+  else { tmV=Math.max(10,Math.min(60,tmV+d)); document.getElementById('tm').textContent=ar(tmV); }
+}
+
+// ===== LOBBY =====
+var fps=[{n:'سارة',i:'👩‍🦱',bg:'#FFE8F0'},{n:'محمد',i:'🧑',bg:'#E8F5E8'},{n:'أم خالد',i:'👵',bg:'#F5F0FF'},{n:'عبدالله',i:'👦',bg:'#FFF8E0'}];
+var fadd=0;
+function addPlayer() {
+  if (fadd>=fps.length) { toast('الغرفة ممتلئة!'); return; }
+  var p=fps[fadd++];
+  var list=document.getElementById('plist');
+  var btn=document.getElementById('addpbtn');
+  var c=document.createElement('div'); c.className='pcard';
+  c.innerHTML='<div class="pav" style="background:'+p.bg+'">'+p.i+'</div><div><div class="pnm">'+p.n+'</div><div class="pan">أفاتار جديد</div></div><span class="pready">✅</span>';
+  list.insertBefore(c, btn);
+  var t=3+fadd;
+  document.getElementById('pcnt').textContent=ar(t)+' / ١٢';
+  btn.textContent='+ في انتظار اللاعبين... ('+ar(t)+'/١٢)';
+  toast(p.n+' انضم! 🎉');
+}
+
+// ===== MAJORITY RULES =====
+var mqs=[
+  {q:'وش أحسن وقت للكشتة مع العيلة؟',o:['بعد العصر','الفجر قبل الحر','بعد المغرب','ما فرق المهم الناس'],w:0,ic:['☀️','🌅','🌙','❤️']},
+  {q:'وش أول شي تسويه لما تصحى الصبح؟',o:['أتشيك الجوال','أشرب قهوة','أصلي','أكمّل نوم'],w:0,ic:['📱','☕','🕌','😴']},
+  {q:'وين أحسن مكان تاكل فيه في الرياض؟',o:['البيت','المطعم','الكشتة','السوق الشعبي'],w:0,ic:['🏠','🍽️','⛺','🛒']},
+  {q:'وش أثقل شي في العيد؟',o:['الزيارات','الهدايا','ما فيه ثقيل','الجولة الليلية'],w:2,ic:['🚗','🎁','😊','🌙']},
+  {q:'لو تحاط بأهلك كم يوم بدون جوال؟',o:['يوم كامل','نص يوم','ساعتين بس','مستحيل'],w:0,ic:['🌟','⏰','😅','❌']},
+  {q:'وش أحسن قهوة عندك؟',o:['قهوة سعودية','نسكافيه','قهوة كافيه','أي قهوة'],w:0,ic:['☕','🫙','🧋','😄']},
+  {q:'وش أصعب شي في رمضان؟',o:['الظمأ','النوم قليل','التمر بالإفطار','ما فيه صعب'],w:0,ic:['💧','😪','🌴','😊']},
+];
+var mqIdx=0, mAns=false, mTref=null, mSec=30;
+function initMaj() { mqIdx=0; renderMQ(); }
+function renderMQ() {
+  mAns=false;
+  clearInterval(mTref);
+  var q=mqs[mqIdx%mqs.length];
+  document.getElementById('mqtxt').textContent=q.q;
+  document.getElementById('mround').textContent='الجولة '+ar(mqIdx+1)+' من ٧';
+  document.getElementById('mres').style.display='none';
+  var area=document.getElementById('mbtns'); area.innerHTML='';
+  q.o.forEach(function(opt,i){
+    var b=document.createElement('button'); b.className='abtn';
+    b.innerHTML='<span class="apct" style="width:0%"></span><span class="aico">'+q.ic[i]+'</span><span class="atxt">'+opt+'</span><span class="acnt"></span>';
+    b.onclick=function(){ pickMQ(b,i,q.w); };
+    area.appendChild(b);
+  });
+  mSec=30;
+  document.getElementById('mtimer').textContent=ar(mSec);
+  document.getElementById('mbar').style.width='100%';
+  mTref=setInterval(function(){
+    if(mAns) return;
+    mSec--;
+    document.getElementById('mtimer').textContent=ar(Math.max(0,mSec));
+    document.getElementById('mbar').style.width=((mSec/30)*100)+'%';
+    if(mSec<=0){ clearInterval(mTref); pickMQ(document.querySelector('#mbtns .abtn'),99,0); }
+  },1000);
+}
+function pickMQ(btn,idx,win) {
+  if(mAns) return;
+  mAns=true; clearInterval(mTref);
+  var pcts=[62,15,18,5];
+  document.querySelectorAll('#mbtns .abtn').forEach(function(b,i){
+    var p=pcts[i]||8;
+    b.querySelector('.apct').style.width=p+'%';
+    b.querySelector('.acnt').textContent=p+'%';
+    if(i===win) b.classList.add('win');
+    else if(i!==idx) b.classList.add('wrng');
+  });
+  btn.classList.add('sel');
+  var ok=idx===win;
+  document.getElementById('resmsg').textContent=ok?'🎉 كفو! صحت إجابتك':'😅 يا ساتر! إجابة الأغلبية غيرها';
+  document.getElementById('respts').textContent=ok?'+٣ نقاط':'+١ نقطة للمشاركة';
+  document.getElementById('mres').style.display='block';
+}
+function nextMQ() {
+  mqIdx++;
+  if(mqIdx>=mqs.length) { nav('s-win'); return; }
+  renderMQ();
+}
+
+// ===== GEN CHALLENGE =====
+var grs=[
+  {old:'طاسة الخشب',nw:'Airfryer',q:'أيهما تستخدم في المطبخ؟'},
+  {old:'كاسيت',nw:'سبوتيفاي',q:'كيف تسمع الموسيقى؟'},
+  {old:'المجلة',nw:'تيك توك',q:'وين تقرأ أخبار الترفيه؟'},
+  {old:'الدكان',nw:'جاهز ديليفري',q:'كيف تشتري حاجياتك؟'},
+  {old:'الجلسة بالأرض',nw:'الكنبة',q:'وين تجلس مع العيلة؟'},
+  {old:'التلفزيون العالي',nw:'يوتيوب',q:'كيف تشاهد الأفلام؟'},
+];
+var gidx=0, gso=0, gsn=0;
+function launchGen() { gidx=0; gso=0; gsn=0; loadGR(); nav('s-gen'); }
+function loadGR() {
+  var r=grs[gidx%grs.length];
+  document.getElementById('genoldw').textContent=r.old;
+  document.getElementById('genneww').textContent=r.nw;
+  document.getElementById('genqtxt').textContent=r.q;
+  document.getElementById('genqtag').textContent='سؤال الجولة '+ar(gidx+1);
+  document.querySelectorAll('.genansbtn').forEach(function(b){ b.className='genansbtn'; });
+  document.getElementById('gennxt').style.display='none';
+  document.getElementById('gto').classList.remove('win');
+  document.getElementById('gtn').classList.remove('win');
+  document.getElementById('gso').textContent=ar(gso);
+  document.getElementById('gsn').textContent=ar(gsn);
+  if(gso>gsn) document.getElementById('gto').classList.add('win');
+  else if(gsn>gso) document.getElementById('gtn').classList.add('win');
+}
+function gvote(btn, side) {
+  document.querySelectorAll('.genansbtn').forEach(function(b){ b.className='genansbtn no'; });
+  btn.className='genansbtn ok';
+  if(side==='old') { gso++; } else if(side==='new') { gsn++; } else { gso++; gsn++; }
+  document.getElementById('gso').textContent=ar(gso);
+  document.getElementById('gsn').textContent=ar(gsn);
+  document.getElementById('gto').classList.toggle('win',gso>=gsn);
+  document.getElementById('gtn').classList.toggle('win',gsn>gso);
+  document.getElementById('gennxt').style.display='block';
+  toast(side==='old'?'👴 مع الطيبين!':side==='new'?'🆕 مع الجديد!':'🤷 عندك الاثنين!');
+}
+function nextGen() { gidx++; loadGR(); }
+
+// ===== SPY =====
+var spyLocs=[
+  {n:'سوق الزل',i:'🛍️'},{n:'البوليفارد',i:'🎡'},{n:'كشتة البر',i:'⛺'},
+  {n:'الجامع',i:'🕌'},{n:'المطار',i:'✈️'},{n:'المستشفى',i:'🏥'},
+  {n:'المدرسة',i:'📚'},{n:'الملعب',i:'⚽'},{n:'القهوة',i:'☕'},
+  {n:'البقالة',i:'🛒'},{n:'الحديقة',i:'🌳'},{n:'الفندق',i:'🏨'},
+];
+var spyRef=null, spySec=480;
+function launchSpy() { nav('s-spy'); }
+function initSpy() {
+  spySec=480; updateSpyT();
+  clearInterval(spyRef);
+  spyRef=setInterval(function(){ if(spySec>0){ spySec--; updateSpyT(); } }, 1000);
+  var g=document.getElementById('slgrid'); g.innerHTML='';
+  spyLocs.forEach(function(l){
+    var d=document.createElement('div'); d.className='sloc';
+    d.innerHTML='<span class="sloci">'+l.i+'</span>'+l.n;
+    d.onclick=function(){ d.classList.toggle('mk'); };
+    g.appendChild(d);
+  });
+  var vd=document.getElementById('votediv'); vd.innerHTML='';
+  [{n:'نورة',i:'👩'},{n:'أبو خالد',i:'👴'},{n:'سارة',i:'👩‍🦱'}].forEach(function(p){
+    var d=document.createElement('div'); d.className='votep';
+    d.innerHTML='<div class="vpav" style="background:var(--sand3)">'+p.i+'</div><div class="vpnm">'+p.n+'</div>';
+    d.onclick=function(){ document.querySelectorAll('.votep').forEach(function(x){ x.classList.remove('vd'); }); d.classList.add('vd'); toast('صوّتت ضد '+p.n+' 🗳️'); };
+    vd.appendChild(d);
+  });
+}
+function updateSpyT() {
+  var m=Math.floor(spySec/60), s=spySec%60;
+  document.getElementById('spytime').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+
+// ===== WIN =====
+function initWin() {
+  var c=document.getElementById('cfcontainer'); c.innerHTML='';
+  var cols=['#C8A96E','#E8D5A8','#C4572A','#F5ECD7','#FFFFFF','#FFD700'];
+  for(var i=0;i<65;i++){
+    var el=document.createElement('div'); el.className='confetti';
+    el.style.cssText='left:'+Math.random()*100+'%;top:-12px;background:'+cols[Math.floor(Math.random()*cols.length)]+';transform:rotate('+Math.random()*360+'deg);animation-duration:'+(2+Math.random()*2.5)+'s;animation-delay:'+Math.random()*2+'s';
+    c.appendChild(el);
+  }
+}
+
+// ===== PROFILE =====
+var avList=['🧔','👩','👴','👵','🧑','👦','👧','🧒','🧑‍🦱','🧑‍🦲'];
+var selAv=0;
+function initProf() {
+  var g=document.getElementById('apgrid'); g.innerHTML='';
+  avList.forEach(function(a,i){
+    var d=document.createElement('div'); d.className='apitem'+(i===selAv?' sel':'');
+    d.textContent=a;
+    d.onclick=function(){
+      document.querySelectorAll('.apitem').forEach(function(x){ x.classList.remove('sel'); });
+      d.classList.add('sel'); selAv=i;
+      document.getElementById('bigav').textContent=a;
+      toast('تم تغيير الأفاتار! '+a);
+    };
+    g.appendChild(d);
+  });
+}
+</script>
+</body>
+</html>
